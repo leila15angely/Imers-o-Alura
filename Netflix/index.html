@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-toggle" onclick="toggleTheme()" style="position:fixed; top:1rem; right:1rem; z-index:100; cursor:pointer; font-size:2rem; background:none; border:none;">☀️</button>
+
+<main>
+    <h1>Quem está assistindo?</h1>
+    <section aria-label="Perfis disponíveis">
+        <ul class="profiles">
+            <li>
+                <a href="netflix-plataform-main/catalogo/catalogo.html" class="profile" data-nome="Leila" data-imagem="assets/perfil-01.jpg">
+                    <figure>
+                        <img src="assets/perfil-01.jpg" alt="Menina de cabelos azuis em estilo stop-motion gótico, vestindo uma capa listrada">
+                        <figcaption>Leila</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li>
+                <a href="netflix-plataform-main/catalogo/catalogo.html" class="profile" data-nome="Rayhanne" data-imagem="assets/perfil-02.jpg">
+                    <figure>
+                        <img src="assets/perfil-02.jpg" alt="Menino gótico em stop-motion com cabelos pretos e olhar melancólico">
+                        <figcaption>Rayhanne</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li>
+                <a href="netflix-plataform-main/catalogo/catalogo.html" class="profile" data-nome="Bryan" data-imagem="assets/perfil-03.jpg">
+                    <figure>
+                        <img src="assets/perfil-03.jpg" alt="Um senhor gótico em stop-motion usando roupas de sobrevivência e uma mochila com a expressão séria">
+                        <figcaption>Bryan</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li>
+                <a href="netflix-plataform-main/catalogo/catalogo.html" class="profile" data-nome="Lendy" data-imagem="assets/perfil-04.jpg">
+                    <figure>
+                        <img src="assets/perfil-04.jpg" alt="Uma jovem em stop-motion com cabelos castanhos e uma expressão solene">
+                        <figcaption>Lendy</figcaption>
+                    </figure>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<script>
+const profiles = document.querySelectorAll('a.profile');
+profiles.forEach(link => {
+  link.addEventListener('click', () => {
+    const nome = link.getAttribute('data-nome');
+    const imagem = link.getAttribute('data-imagem');
+    if (nome) localStorage.setItem('perfilAtivoNome', nome);
+    if (imagem) localStorage.setItem('perfilAtivoImagem', imagem);
+  });
+});
+</script>
+
+<script src="theme.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
